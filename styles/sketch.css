@@ -952,18 +952,34 @@ body[data-route="about"] .avatar {
 }
 
 /* ==========================================================================
-   Hand-Drawn Light / Dark Theme Toggle (bottom-left, opposite Makci)
+   Bottom-Left Corner Dock: Theme Toggle + Hand-Drawn Social Links
    ========================================================================== */
 
-.theme-toggle {
+.corner-dock {
   position: absolute;
   left: calc(24 / var(--cw) * 100%);
   top: calc(306 / var(--ch) * 100%);
-  width: calc(30 / var(--cw) * 100%);
-  height: calc(30 / var(--ch) * 100%);
-  min-width: 28px;
-  min-height: 28px;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.5cqi, 16px);
   z-index: 25;
+}
+
+.corner-dock__sep {
+  width: clamp(4px, 0.7cqi, 7px);
+  height: clamp(16px, 3cqi, 28px);
+  color: var(--ink);
+  opacity: 0.28;
+  flex: none;
+  pointer-events: none;
+  transition: color 280ms ease;
+}
+
+.theme-toggle {
+  position: relative;
+  width: clamp(26px, 4.6cqi, 48px);
+  height: clamp(26px, 4.6cqi, 48px);
+  flex: none;
   color: var(--ink);
   transition: color 180ms ease, filter 180ms ease, transform 90ms ease;
 }
@@ -1030,6 +1046,62 @@ html[data-color-scheme="dark"] .theme-toggle:focus-visible .theme-toggle__sun {
 
 .theme-toggle:active {
   transform: scale(0.88);
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.45cqi, 16px);
+}
+
+.social-link {
+  position: relative;
+  width: clamp(24px, 4.35cqi, 45px);
+  height: clamp(24px, 4.35cqi, 45px);
+  flex: none;
+  color: var(--ink);
+  transform-origin: center center;
+  transition:
+    color 180ms ease,
+    filter 180ms ease,
+    transform var(--t-hover) var(--ease-spring);
+}
+
+.social-link__icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.social-link__tail {
+  transform-origin: 13.9px 26.9px;
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+  color: var(--accent);
+  filter: drop-shadow(2px 2px 0 var(--accent-shadow));
+}
+
+.social-link--github:hover,
+.social-link--github:focus-visible {
+  transform: translateY(-12%) rotate(-8deg) scale(1.13);
+}
+
+.social-link--github:hover .social-link__tail,
+.social-link--github:focus-visible .social-link__tail {
+  animation: tail-wag 480ms ease-in-out infinite;
+}
+
+.social-link--facebook:hover,
+.social-link--facebook:focus-visible {
+  transform: translateY(-12%) rotate(7deg) scale(1.13);
+}
+
+.social-link:active {
+  transform: scale(0.88);
+  transition-duration: 75ms;
 }
 
 /* ==========================================================================
@@ -1183,6 +1255,15 @@ body:not([data-route="home"]) .brand-makci:active {
   }
 }
 
+@keyframes tail-wag {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+}
+
 /* ==========================================================================
    Disable entry transitions during initial page paint
    ========================================================================== */
@@ -1268,12 +1349,30 @@ body.is-preload *::after {
     transform: translate(-50%, 0) scale(1);
   }
 
-  .theme-toggle {
+  .corner-dock {
     left: 4%;
     top: auto;
-    bottom: 2.5%;
-    width: 34px;
-    height: 34px;
+    bottom: 2.6%;
+    gap: 10px;
+  }
+
+  .corner-dock__sep {
+    width: 5px;
+    height: 20px;
+  }
+
+  .theme-toggle {
+    width: 32px;
+    height: 32px;
+  }
+
+  .social-links {
+    gap: 10px;
+  }
+
+  .social-link {
+    width: 30px;
+    height: 30px;
   }
 
   .brand-makci {

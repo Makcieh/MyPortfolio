@@ -4,8 +4,23 @@
 // repos, so keeping them here guarantees instant loading (including offline / file://).
 window.PORTFOLIO_DATA = {
   name: 'Makci',
+  fullName: 'Michael Angelo Geraldo Frio',
   githubUsername: 'Makcieh',
   githubProfileUrl: 'https://github.com/Makcieh',
+  socials: [
+    {
+      id: 'github',
+      label: 'GitHub',
+      handle: 'Makcieh',
+      url: 'https://github.com/Makcieh',
+    },
+    {
+      id: 'facebook',
+      label: 'Facebook',
+      handle: 'Michael Angelo Geraldo Frio',
+      url: 'https://www.facebook.com/michael.geraldofrio/',
+    },
+  ],
   routes: {
     home: { title: 'Makci' },
     projects: { title: 'Projects — Makci' },
