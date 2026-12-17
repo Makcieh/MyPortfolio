@@ -3,9 +3,11 @@
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const VALID_ROUTES = ['home', 'projects', 'experience', 'about'];
+  const SCHEME_STORAGE_KEY = 'makci-color-scheme';
   const data = window.PORTFOLIO_DATA || {};
   const assets = window.SKETCH_ASSETS || {};
 
+  const root = document.documentElement;
   const body = document.body;
   body.classList.add('is-preload');
 
@@ -215,15 +217,63 @@
     });
   }
 
-  // Expose minimal hook for the future hidden professional-mode toggle
+  function getColorScheme() {
+    return root.getAttribute('data-color-scheme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function setColorScheme(scheme, { persist = true } = {}) {
+    const next = scheme === 'dark' ? 'dark' : 'light';
+    root.setAttribute('data-color-scheme', next);
+
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', next === 'dark' ? '#16181a' : '#ffffff');
+    }
+
+    const toggle = document.querySelector('[data-theme-toggle]');
+    if (toggle) {
+      const isDark = next === 'dark';
+      toggle.setAttribute('aria-pressed', String(isDark));
+      toggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+      toggle.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      const label = toggle.querySelector('.label');
+      if (label) label.textContent = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+    }
+
+    if (persist) {
+      try {
+        window.localStorage.setItem(SCHEME_STORAGE_KEY, next);
+      } catch {
+        // Ignore storage errors (e.g. restricted file:// or private browsing)
+      }
+    }
+  }
+
+  function toggleColorScheme() {
+    setColorScheme(getColorScheme() === 'dark' ? 'light' : 'dark');
+  }
+
+  function bindThemeToggle() {
+    const toggle = document.querySelector('[data-theme-toggle]');
+    if (toggle) {
+      toggle.addEventListener('click', toggleColorScheme);
+    }
+    setColorScheme(getColorScheme(), { persist: false });
+  }
+
+  // Expose minimal hooks for the future hidden professional-mode toggle
   window.MakciPortfolio = {
     navigate: (route) => setRoute(route),
     getRoute: () => body.getAttribute('data-route'),
+    setColorScheme,
+    toggleColorScheme,
+    getColorScheme,
   };
 
   mountSketches();
   bindRepos();
   bindNavigation();
+  bindThemeToggle();
   setRoute(parseRouteFromHash(), { updateHash: false });
 
   // Enable transitions after first painted frame

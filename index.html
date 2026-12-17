@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="sketch">
+<html lang="en" data-theme="sketch" data-color-scheme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
   <title>Makci</title>
   <meta name="description" content="Makci — personal portfolio.">
+  <script>try{var s=localStorage.getItem('makci-color-scheme');if(s==='dark'||s==='light'){document.documentElement.setAttribute('data-color-scheme',s);var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=s==='dark'?'#16181a':'#ffffff';}}catch(e){}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ffffff'/%3E%3Cpath d='M16 48 C17 34 21 19 25 18 C27 25 28 33 30 37 C34 30 39 18 43 18 C45 27 46 39 48 48' fill='none' stroke='%23000000' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -143,40 +145,89 @@
     <section class="view view--experience" id="view-experience" aria-labelledby="heading-experience" hidden>
       <h1 class="label" id="heading-experience">Experience</h1>
 
-      <ul class="skills-list" aria-label="Technologies and tools">
-        <li class="skill-item skill-item--dart" tabindex="0">
-          <span class="sketch-art" data-sketch="skill-dart" aria-hidden="true"></span>
-          <span class="label">Dart</span>
-        </li>
-        <li class="skill-item skill-item--gemini" tabindex="0">
-          <span class="sketch-art" data-sketch="skill-gemini" aria-hidden="true"></span>
-          <span class="label">Gemini</span>
-        </li>
-        <li class="skill-item skill-item--codex" tabindex="0">
-          <span class="sketch-art" data-sketch="skill-codex" aria-hidden="true"></span>
-          <span class="label">Codex</span>
-        </li>
-        <li class="skill-item skill-item--javascript" tabindex="0">
-          <span class="sketch-art" data-sketch="skill-javascript" aria-hidden="true"></span>
-          <span class="label">JavaScript</span>
-        </li>
-        <li class="skill-item skill-item--figma" tabindex="0">
-          <span class="sketch-art" data-sketch="skill-figma" aria-hidden="true"></span>
-          <span class="label">Figma</span>
-        </li>
-        <li class="skill-item skill-item--google-stitch" tabindex="0">
-          <span class="sketch-art" data-sketch="skill-google-stitch" aria-hidden="true"></span>
-          <span class="label">Google Stitch</span>
-        </li>
-        <li class="skill-item skill-item--cloudflare" tabindex="0">
-          <span class="sketch-art" data-sketch="skill-cloudflare" aria-hidden="true"></span>
-          <span class="label">Cloudflare</span>
-        </li>
-        <li class="skill-item skill-item--firebase" tabindex="0">
-          <span class="sketch-art" data-sketch="skill-firebase" aria-hidden="true"></span>
-          <span class="label">Firebase</span>
-        </li>
-      </ul>
+      <div class="exp-groups">
+        <div class="exp-group exp-group--code">
+          <h2 class="exp-heading exp-heading--code">
+            <span class="sketch-art" data-sketch="header-code" aria-hidden="true"></span>
+            <span class="label">Code</span>
+          </h2>
+          <ul class="skills-list" aria-label="Code">
+            <li class="skill-item skill-item--dart" tabindex="0">
+              <span class="skill-inner">
+                <span class="sketch-art skill-icon" data-sketch="icon-dart" aria-hidden="true"></span>
+                <span class="sketch-art skill-word" data-sketch="skill-dart" aria-hidden="true"></span>
+              </span>
+              <span class="label">Dart</span>
+            </li>
+            <li class="skill-item skill-item--javascript" tabindex="0">
+              <span class="skill-inner">
+                <span class="sketch-art skill-icon" data-sketch="icon-javascript" aria-hidden="true"></span>
+                <span class="sketch-art skill-word" data-sketch="skill-javascript" aria-hidden="true"></span>
+              </span>
+              <span class="label">JavaScript</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="exp-group exp-group--design">
+          <h2 class="exp-heading exp-heading--design">
+            <span class="sketch-art" data-sketch="header-design-cloud" aria-hidden="true"></span>
+            <span class="label">Design &amp; Cloud</span>
+          </h2>
+          <ul class="skills-list" aria-label="Design and cloud">
+            <li class="skill-item skill-item--figma" tabindex="0">
+              <span class="skill-inner">
+                <span class="sketch-art skill-icon" data-sketch="icon-figma" aria-hidden="true"></span>
+                <span class="sketch-art skill-word" data-sketch="skill-figma" aria-hidden="true"></span>
+              </span>
+              <span class="label">Figma</span>
+            </li>
+            <li class="skill-item skill-item--firebase" tabindex="0">
+              <span class="skill-inner">
+                <span class="sketch-art skill-icon" data-sketch="icon-firebase" aria-hidden="true"></span>
+                <span class="sketch-art skill-word" data-sketch="skill-firebase" aria-hidden="true"></span>
+              </span>
+              <span class="label">Firebase</span>
+            </li>
+            <li class="skill-item skill-item--cloudflare" tabindex="0">
+              <span class="skill-inner">
+                <span class="sketch-art skill-icon" data-sketch="icon-cloudflare" aria-hidden="true"></span>
+                <span class="sketch-art skill-word" data-sketch="skill-cloudflare" aria-hidden="true"></span>
+              </span>
+              <span class="label">Cloudflare</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="exp-group exp-group--ai">
+          <h2 class="exp-heading exp-heading--ai">
+            <span class="sketch-art" data-sketch="header-eh-ay" aria-hidden="true"></span>
+            <span class="label">AI</span>
+          </h2>
+          <ul class="skills-list" aria-label="AI tools">
+            <li class="skill-item skill-item--gemini" tabindex="0">
+              <span class="skill-inner">
+                <span class="sketch-art skill-icon" data-sketch="icon-gemini" aria-hidden="true"></span>
+                <span class="sketch-art skill-word" data-sketch="skill-gemini" aria-hidden="true"></span>
+              </span>
+              <span class="label">Gemini</span>
+            </li>
+            <li class="skill-item skill-item--codex" tabindex="0">
+              <span class="skill-inner">
+                <span class="sketch-art skill-icon" data-sketch="icon-codex" aria-hidden="true"></span>
+                <span class="sketch-art skill-word" data-sketch="skill-codex" aria-hidden="true"></span>
+              </span>
+              <span class="label">Codex</span>
+            </li>
+            <li class="skill-item skill-item--google-stitch" tabindex="0">
+              <span class="skill-inner">
+                <span class="sketch-art skill-word" data-sketch="skill-google-stitch" aria-hidden="true"></span>
+              </span>
+              <span class="label">Google Stitch</span>
+            </li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <!-- About me view -->
@@ -196,6 +247,26 @@
       <div class="sketch-art avatar__head" data-sketch="avatar-head"></div>
       <div class="sketch-art avatar__body" data-sketch="avatar-body"></div>
     </div>
+
+    <!-- Hand-drawn light / dark theme toggle (white paper ↔ dark chalkboard) -->
+    <button
+      type="button"
+      class="sketch-btn theme-toggle"
+      data-theme-toggle
+      aria-label="Switch to dark theme"
+      aria-pressed="false"
+      title="Switch to dark mode"
+    >
+      <svg class="theme-toggle__icon theme-toggle__moon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path d="M23.5 22.8 C18.2 24.4 12.6 20.6 12.2 14.9 C11.9 10.9 14.3 7.5 17.7 6.3 C11.1 5.9 5.6 11.4 6.1 18.2 C6.6 25.1 12.7 30.2 19.6 29.5 C23.6 29.1 26.8 26.9 28.6 23.8 C27.0 23.7 25.2 23.3 23.5 22.8 Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="theme-toggle__spark" d="M26.5 7.5 Q26.8 10.8 29.8 11.2 Q26.8 11.6 26.5 14.8 Q26.2 11.6 23.2 11.2 Q26.2 10.8 26.5 7.5 Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+      </svg>
+      <svg class="theme-toggle__icon theme-toggle__sun" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path d="M18.3 11.2 C22.1 11.0 25.0 14.1 24.8 18.1 C24.6 21.9 21.6 24.9 17.7 24.7 C13.9 24.5 11.1 21.6 11.3 17.6 C11.5 13.7 14.6 11.4 18.3 11.2 Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18.1 5.2 L17.9 8.1 M18.0 27.9 L18.3 30.8 M5.3 17.9 L8.2 18.1 M27.9 17.8 L30.8 18.2 M9.1 9.0 L11.2 11.0 M24.9 24.8 L27.1 26.9 M26.9 9.1 L24.8 11.1 M11.2 24.7 L9.0 27.0" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"/>
+      </svg>
+      <span class="label">Toggle dark mode</span>
+    </button>
 
     <!-- Persistent signature (returns to Home from subpages; dot is kept separate for easy future trigger wiring) -->
     <button
