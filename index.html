@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sketch">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Makci</title>
+  <meta name="description" content="Makci — personal portfolio.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ffffff'/%3E%3Cpath d='M16 48 C17 34 21 19 25 18 C27 25 28 33 30 37 C34 30 39 18 43 18 C45 27 46 39 48 48' fill='none' stroke='%23000000' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles/sketch.css">
+</head>
+<body data-route="home">
+  <!-- Subtle SVG displacement filters for the hand-drawn hover line-boil animation -->
+  <svg class="svg-filters" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="boil-0" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="turbulence" baseFrequency="0.028" numOctaves="2" seed="2" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.9" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="boil-1" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="turbulence" baseFrequency="0.032" numOctaves="2" seed="9" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.15" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="boil-2" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="turbulence" baseFrequency="0.026" numOctaves="2" seed="19" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.95" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <main class="stage" id="stage" aria-label="Makci portfolio">
+    <!-- Persistent navigation items that morph smoothly into subpage headings -->
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <button
+        type="button"
+        class="sketch-btn nav-item nav-item--projects"
+        data-nav="projects"
+        aria-controls="view-projects"
+        aria-current="false"
+      >
+        <span class="back-hint" aria-hidden="true">
+          <svg viewBox="0 0 24 18" fill="none">
+            <path d="M21 9.5 Q13 8.8 4 9.6 M9.5 3.8 Q6.2 6.8 3.6 9.6 Q6.6 12.2 10.2 14.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="sketch-art nav-word" data-sketch="nav-projects" aria-hidden="true"></span>
+        <span class="sketch-art heading-underline heading-underline--projects" data-sketch="underline-projects" aria-hidden="true"></span>
+        <span class="label">Projects</span>
+      </button>
+
+      <button
+        type="button"
+        class="sketch-btn nav-item nav-item--experience"
+        data-nav="experience"
+        aria-controls="view-experience"
+        aria-current="false"
+      >
+        <span class="back-hint" aria-hidden="true">
+          <svg viewBox="0 0 24 18" fill="none">
+            <path d="M21 9.5 Q13 8.8 4 9.6 M9.5 3.8 Q6.2 6.8 3.6 9.6 Q6.6 12.2 10.2 14.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="sketch-art nav-word" data-sketch="nav-experience" aria-hidden="true"></span>
+        <span class="sketch-art heading-underline heading-underline--experience" data-sketch="underline-experience" aria-hidden="true"></span>
+        <span class="label">Experience</span>
+      </button>
+
+      <button
+        type="button"
+        class="sketch-btn nav-item nav-item--about"
+        data-nav="about"
+        aria-controls="view-about"
+        aria-current="false"
+      >
+        <span class="back-hint" aria-hidden="true">
+          <svg viewBox="0 0 24 18" fill="none">
+            <path d="M21 9.5 Q13 8.8 4 9.6 M9.5 3.8 Q6.2 6.8 3.6 9.6 Q6.6 12.2 10.2 14.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="sketch-art nav-word" data-sketch="nav-about" aria-hidden="true"></span>
+        <span class="sketch-art heading-underline heading-underline--about" data-sketch="underline-about" aria-hidden="true"></span>
+        <span class="label">About me</span>
+      </button>
+    </nav>
+
+    <!-- Home view (semantic landmark) -->
+    <section class="view view--home" id="view-home" aria-label="Home">
+      <h1 class="label">Makci</h1>
+    </section>
+
+    <!-- Projects view -->
+    <section class="view view--projects" id="view-projects" aria-labelledby="heading-projects" hidden>
+      <h1 class="label" id="heading-projects">Projects</h1>
+
+      <h2 class="projects-subtitle">
+        <span class="sketch-art" data-sketch="label-github-repos" aria-hidden="true"></span>
+        <span class="label">Github repos</span>
+      </h2>
+
+      <div class="repo-grid" id="repo-grid" aria-label="GitHub repositories">
+        <button type="button" class="sketch-btn repo-card repo-card--1" data-repo-index="0" aria-label="GitHub repository 1">
+          <span class="sketch-art" data-sketch="repo-box-1" aria-hidden="true"></span>
+          <span class="repo-content"></span>
+        </button>
+        <button type="button" class="sketch-btn repo-card repo-card--2" data-repo-index="1" aria-label="GitHub repository 2">
+          <span class="sketch-art" data-sketch="repo-box-2" aria-hidden="true"></span>
+          <span class="repo-content"></span>
+        </button>
+        <button type="button" class="sketch-btn repo-card repo-card--3" data-repo-index="2" aria-label="GitHub repository 3">
+          <span class="sketch-art" data-sketch="repo-box-3" aria-hidden="true"></span>
+          <span class="repo-content"></span>
+        </button>
+        <button type="button" class="sketch-btn repo-card repo-card--4" data-repo-index="3" aria-label="GitHub repository 4">
+          <span class="sketch-art" data-sketch="repo-box-4" aria-hidden="true"></span>
+          <span class="repo-content"></span>
+        </button>
+        <button type="button" class="sketch-btn repo-card repo-card--5" data-repo-index="4" aria-label="GitHub repository 5">
+          <span class="sketch-art" data-sketch="repo-box-5" aria-hidden="true"></span>
+          <span class="repo-content"></span>
+        </button>
+        <button type="button" class="sketch-btn repo-card repo-card--6" data-repo-index="5" aria-label="GitHub repository 6">
+          <span class="sketch-art" data-sketch="repo-box-6" aria-hidden="true"></span>
+          <span class="repo-content"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Experience view -->
+    <section class="view view--experience" id="view-experience" aria-labelledby="heading-experience" hidden>
+      <h1 class="label" id="heading-experience">Experience</h1>
+
+      <ul class="skills-list" aria-label="Technologies">
+        <li class="skill-item skill-item--dart" tabindex="0">
+          <span class="sketch-art" data-sketch="skill-dart" aria-hidden="true"></span>
+          <span class="label">Dart</span>
+        </li>
+        <li class="skill-item skill-item--javascript" tabindex="0">
+          <span class="sketch-art" data-sketch="skill-javascript" aria-hidden="true"></span>
+          <span class="label">JavaScript</span>
+        </li>
+        <li class="skill-item skill-item--cloudflare" tabindex="0">
+          <span class="sketch-art" data-sketch="skill-cloudflare" aria-hidden="true"></span>
+          <span class="label">Cloudflare</span>
+        </li>
+        <li class="skill-item skill-item--firebase" tabindex="0">
+          <span class="sketch-art" data-sketch="skill-firebase" aria-hidden="true"></span>
+          <span class="label">Firebase</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- About me view -->
+    <section class="view view--about" id="view-about" aria-labelledby="heading-about" hidden>
+      <h1 class="label" id="heading-about">About me</h1>
+
+      <p class="about-bio">
+        <span class="sketch-art bio-line bio-line--1" data-sketch="bio-line-1" aria-hidden="true"></span>
+        <span class="sketch-art bio-line bio-line--2" data-sketch="bio-line-2" aria-hidden="true"></span>
+        <span class="sketch-art bio-line bio-line--3" data-sketch="bio-line-3" aria-hidden="true"></span>
+        <span class="label">I like making apps by using Google Neon with Extra High</span>
+      </p>
+    </section>
+
+    <!-- Persistent avatar (visible on Home and About me) -->
+    <div class="avatar" aria-hidden="true">
+      <div class="sketch-art avatar__head" data-sketch="avatar-head"></div>
+      <div class="sketch-art avatar__body" data-sketch="avatar-body"></div>
+    </div>
+
+    <!-- Persistent signature (returns to Home from subpages; dot is kept separate for easy future trigger wiring) -->
+    <button
+      type="button"
+      class="sketch-btn brand-makci"
+      data-home-btn
+      aria-label="Makci — go to home"
+      title="Home"
+    >
+      <span class="sketch-art brand-makci__word" data-sketch="makci" aria-hidden="true"></span>
+      <span class="sketch-art brand-makci__dot" data-sketch="makci-dot" aria-hidden="true"></span>
+      <span class="label">Makci</span>
+    </button>
+  </main>
+
+  <script src="src/data.js" defer></script>
+  <script src="src/sketches.js" defer></script>
+  <script src="src/app.js" defer></script>
+</body>
+</html>
