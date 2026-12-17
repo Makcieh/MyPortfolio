@@ -10,8 +10,11 @@
 
   --paper: #ffffff;
   --ink: #000000;
+  --ink-muted: #555555;
   --accent: #0c8ce9; /* Exact Figma hover blue from the Projects sketch */
   --accent-shadow: rgba(12, 140, 233, 0.2);
+
+  --font-sketch: "Indie Flower", "Segoe Print", "Bradley Hand", "Chalkboard SE", cursive;
 
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
@@ -71,6 +74,7 @@ html[data-theme="sketch"] .label {
   position: relative;
   width: min(96vw, calc(94dvh * 616 / 350), 1320px);
   aspect-ratio: 616 / 350;
+  container-type: inline-size;
   background: var(--paper);
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -91,15 +95,17 @@ html[data-theme="sketch"] .label {
   overflow: visible;
 }
 
-/* Reset for interactive sketch buttons */
+/* Reset for interactive sketch buttons and links */
 .sketch-btn {
   appearance: none;
   -webkit-appearance: none;
+  display: block;
   background: transparent;
   border: 0;
   padding: 0;
   margin: 0;
   color: var(--ink);
+  text-decoration: none;
   cursor: pointer;
   font: inherit;
   outline: none;
@@ -439,15 +445,22 @@ body:not([data-route="home"]) .nav-item:active .nav-word {
   transform: translateY(0) scale(1);
 }
 
-.repo-card .sketch-art {
+.repo-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
   transform-origin: center center;
-  transition:
-    transform var(--t-hover) var(--ease-spring),
-    filter 200ms ease;
+  transition: transform var(--t-hover) var(--ease-spring);
   will-change: transform;
 }
 
-/* Exact hand-drawn positions & sizes from the Projects sketch */
+.repo-inner .sketch-art {
+  transition: filter 200ms ease;
+}
+
+/* Exact hand-drawn positions & sizes from the Projects sketch,
+   plus optical padding so labels stay centered inside slanted walls */
 .repo-card--1 {
   left: calc(37.44 / var(--cw) * 100%);
   top: calc(137.75 / var(--ch) * 100%);
@@ -455,6 +468,8 @@ body:not([data-route="home"]) .nav-item:active .nav-word {
   height: calc(49.82 / var(--ch) * 100%);
   --delay: 140ms;
   --tilt: -1.3deg;
+  --text-tilt: -0.9deg;
+  --pad: 14% 10% 16% 10%;
 }
 
 .repo-card--2 {
@@ -464,6 +479,8 @@ body:not([data-route="home"]) .nav-item:active .nav-word {
   height: calc(43 / var(--ch) * 100%);
   --delay: 185ms;
   --tilt: 1.2deg;
+  --text-tilt: -0.4deg;
+  --pad: 16% 10% 17% 11%;
 }
 
 .repo-card--3 {
@@ -473,6 +490,8 @@ body:not([data-route="home"]) .nav-item:active .nav-word {
   height: calc(56.79 / var(--ch) * 100%);
   --delay: 230ms;
   --tilt: -0.9deg;
+  --text-tilt: -0.6deg;
+  --pad: 15% 22% 16% 9%;
 }
 
 .repo-card--4 {
@@ -482,6 +501,8 @@ body:not([data-route="home"]) .nav-item:active .nav-word {
   height: calc(48.31 / var(--ch) * 100%);
   --delay: 275ms;
   --tilt: 1.1deg;
+  --text-tilt: -0.8deg;
+  --pad: 16% 10% 17% 15%;
 }
 
 .repo-card--5 {
@@ -491,6 +512,8 @@ body:not([data-route="home"]) .nav-item:active .nav-word {
   height: calc(45.27 / var(--ch) * 100%);
   --delay: 320ms;
   --tilt: -1.1deg;
+  --text-tilt: -0.4deg;
+  --pad: 15% 11% 16% 16%;
 }
 
 .repo-card--6 {
@@ -500,6 +523,8 @@ body:not([data-route="home"]) .nav-item:active .nav-word {
   height: calc(51.55 / var(--ch) * 100%);
   --delay: 365ms;
   --tilt: 0.9deg;
+  --text-tilt: -0.3deg;
+  --pad: 15% 19% 16% 11%;
 }
 
 .repo-card:hover,
@@ -508,33 +533,66 @@ body:not([data-route="home"]) .nav-item:active .nav-word {
   z-index: 15;
 }
 
+.repo-card:hover .repo-inner,
+.repo-card:focus-visible .repo-inner {
+  transform: translateY(-6%) scale(1.045) rotate(var(--tilt));
+}
+
 .repo-card:hover .sketch-art,
 .repo-card:focus-visible .sketch-art {
-  transform: translateY(-6%) scale(1.045) rotate(var(--tilt));
   filter: drop-shadow(4px 5px 0 var(--accent-shadow));
   animation: card-boil 520ms steps(3, end) infinite 160ms;
 }
 
+.repo-card:active .repo-inner,
+.repo-card.is-popping .repo-inner {
+  transform: translateY(2%) scale(0.96) rotate(0deg);
+  transition-duration: 80ms;
+}
+
 .repo-card:active .sketch-art,
 .repo-card.is-popping .sketch-art {
-  transform: translateY(2%) scale(0.96) rotate(0deg);
   filter: drop-shadow(1px 1px 0 var(--accent-shadow));
   animation: none;
-  transition-duration: 80ms;
 }
 
 .repo-content {
   position: absolute;
-  inset: 14% 12%;
-  display: grid;
-  place-items: center;
+  inset: var(--pad, 14% 12%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.06em;
   text-align: center;
-  font-size: clamp(10px, 1.3vw, 15px);
-  font-weight: 500;
+  font-family: var(--font-sketch);
   color: currentColor;
   pointer-events: none;
+  transform: rotate(var(--text-tilt, 0deg));
+}
+
+.repo-name {
+  font-size: clamp(9px, 1.75cqi, 22px);
+  line-height: 1.18;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.repo-lang {
+  font-size: clamp(7px, 1.15cqi, 14px);
+  line-height: 1.05;
+  color: var(--ink-muted);
+  transition: color 180ms ease, opacity 180ms ease;
+  opacity: 0.85;
+}
+
+.repo-card:hover .repo-lang,
+.repo-card:focus-visible .repo-lang {
+  color: var(--accent);
+  opacity: 0.9;
 }
 
 /* ==========================================================================
@@ -578,8 +636,26 @@ body:not([data-route="home"]) .nav-item:active .nav-word {
   top: calc(97.29 / var(--ch) * 100%);
   width: calc(60.23 / var(--cw) * 100%);
   height: calc(40.28 / var(--ch) * 100%);
-  --delay: 130ms;
+  --delay: 120ms;
   --tilt: -2.2deg;
+}
+
+.skill-item--gemini {
+  left: calc(255.39 / var(--cw) * 100%);
+  top: calc(105.86 / var(--ch) * 100%);
+  width: calc(90.89 / var(--cw) * 100%);
+  height: calc(35.87 / var(--ch) * 100%);
+  --delay: 165ms;
+  --tilt: 1.6deg;
+}
+
+.skill-item--codex {
+  left: calc(408.83 / var(--cw) * 100%);
+  top: calc(101.56 / var(--ch) * 100%);
+  width: calc(109.17 / var(--cw) * 100%);
+  height: calc(48.93 / var(--ch) * 100%);
+  --delay: 210ms;
+  --tilt: -1.7deg;
 }
 
 .skill-item--javascript {
@@ -587,8 +663,26 @@ body:not([data-route="home"]) .nav-item:active .nav-word {
   top: calc(157.83 / var(--ch) * 100%);
   width: calc(160.04 / var(--cw) * 100%);
   height: calc(51.7 / var(--ch) * 100%);
-  --delay: 195ms;
+  --delay: 255ms;
   --tilt: 1.5deg;
+}
+
+.skill-item--figma {
+  left: calc(254.64 / var(--cw) * 100%);
+  top: calc(153.87 / var(--ch) * 100%);
+  width: calc(96.56 / var(--cw) * 100%);
+  height: calc(54.14 / var(--ch) * 100%);
+  --delay: 300ms;
+  --tilt: -1.8deg;
+}
+
+.skill-item--google-stitch {
+  left: calc(417.84 / var(--cw) * 100%);
+  top: calc(167.7 / var(--ch) * 100%);
+  width: calc(168.29 / var(--cw) * 100%);
+  height: calc(53.42 / var(--ch) * 100%);
+  --delay: 345ms;
+  --tilt: 1.4deg;
 }
 
 .skill-item--cloudflare {
@@ -596,7 +690,7 @@ body:not([data-route="home"]) .nav-item:active .nav-word {
   top: calc(230.69 / var(--ch) * 100%);
   width: calc(136.85 / var(--cw) * 100%);
   height: calc(36.84 / var(--ch) * 100%);
-  --delay: 260ms;
+  --delay: 390ms;
   --tilt: -1.6deg;
 }
 
@@ -605,7 +699,7 @@ body:not([data-route="home"]) .nav-item:active .nav-word {
   top: calc(228.41 / var(--ch) * 100%);
   width: calc(113.88 / var(--cw) * 100%);
   height: calc(49.41 / var(--ch) * 100%);
-  --delay: 325ms;
+  --delay: 435ms;
   --tilt: 1.8deg;
 }
 
@@ -950,14 +1044,21 @@ body.is-preload *::after {
   .repo-card--5 { left: 5%; top: 52%; width: 40%; aspect-ratio: 126.22 / 45.27; }
   .repo-card--6 { left: 48%; top: 51%; width: 48%; aspect-ratio: 204.41 / 51.55; }
 
+  .repo-name { font-size: clamp(12px, 3.8cqi, 18px); }
+  .repo-lang { font-size: clamp(9px, 2.2cqi, 12px); }
+
   .skill-item {
     height: auto;
   }
 
-  .skill-item--dart { left: 10%; top: 20%; width: 24%; aspect-ratio: 60.23 / 40.28; }
-  .skill-item--javascript { left: 8%; top: 34%; width: 60%; aspect-ratio: 160.04 / 51.7; }
-  .skill-item--cloudflare { left: 10%; top: 50%; width: 52%; aspect-ratio: 136.85 / 36.84; }
-  .skill-item--firebase { left: 12%; top: 64%; width: 44%; aspect-ratio: 113.88 / 49.41; }
+  .skill-item--dart { left: 8%; top: 19%; width: 20%; aspect-ratio: 60.23 / 40.28; }
+  .skill-item--gemini { left: 54%; top: 20%; width: 30%; aspect-ratio: 90.89 / 35.87; }
+  .skill-item--javascript { left: 6%; top: 32%; width: 44%; aspect-ratio: 160.04 / 51.7; }
+  .skill-item--figma { left: 55%; top: 31%; width: 32%; aspect-ratio: 96.56 / 54.14; }
+  .skill-item--cloudflare { left: 7%; top: 47%; width: 40%; aspect-ratio: 136.85 / 36.84; }
+  .skill-item--firebase { left: 54%; top: 46%; width: 36%; aspect-ratio: 113.88 / 49.41; }
+  .skill-item--codex { left: 8%; top: 61%; width: 34%; aspect-ratio: 109.17 / 48.93; }
+  .skill-item--google-stitch { left: 48%; top: 62%; width: 46%; aspect-ratio: 168.29 / 53.42; }
 
   .bio-line {
     height: auto;

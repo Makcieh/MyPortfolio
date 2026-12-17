@@ -48,7 +48,7 @@
   }
 
   /**
-   * Populate optional repo links/labels from PORTFOLIO_DATA.
+   * Populate pinned repo links and labels from PORTFOLIO_DATA.
    * Empty entries stay blank to match the original hand-drawn boxes.
    */
   function bindRepos() {
@@ -61,21 +61,43 @@
       const content = card.querySelector('.repo-content');
 
       if (repo && repo.title && content) {
-        content.textContent = repo.title;
-        card.setAttribute('aria-label', repo.title);
+        content.textContent = '';
+
+        const nameEl = document.createElement('span');
+        nameEl.className = 'repo-name';
+        nameEl.textContent = repo.title;
+        content.appendChild(nameEl);
+
+        if (repo.language) {
+          const langEl = document.createElement('span');
+          langEl.className = 'repo-lang';
+          langEl.textContent = repo.language;
+          content.appendChild(langEl);
+        }
+
+        const summaryParts = [repo.title];
+        if (repo.description) summaryParts.push(repo.description);
+        const tooltip = summaryParts.join(' — ') + (repo.language ? ` (${repo.language})` : '');
+        card.setAttribute('aria-label', `${tooltip} — opens on GitHub`);
+        card.setAttribute('title', tooltip);
       }
 
-      card.addEventListener('click', () => {
-        if (repo && repo.url) {
-          window.open(repo.url, '_blank', 'noopener,noreferrer');
-          return;
-        }
-        // Subtle tactile bounce when a blank sketch slot is clicked
-        card.classList.remove('is-popping');
-        void card.offsetWidth;
-        card.classList.add('is-popping');
-        window.setTimeout(() => card.classList.remove('is-popping'), 130);
-      });
+      if (repo && repo.url) {
+        card.setAttribute('href', repo.url);
+        card.setAttribute('target', '_blank');
+        card.setAttribute('rel', 'noopener noreferrer');
+      } else {
+        card.removeAttribute('href');
+        card.setAttribute('tabindex', '0');
+        card.addEventListener('click', (event) => {
+          event.preventDefault();
+          // Subtle tactile bounce when a blank sketch slot is clicked
+          card.classList.remove('is-popping');
+          void card.offsetWidth;
+          card.classList.add('is-popping');
+          window.setTimeout(() => card.classList.remove('is-popping'), 130);
+        });
+      }
     });
   }
 

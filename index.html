@@ -6,6 +6,9 @@
   <title>Makci</title>
   <meta name="description" content="Makci — personal portfolio.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ffffff'/%3E%3Cpath d='M16 48 C17 34 21 19 25 18 C27 25 28 33 30 37 C34 30 39 18 43 18 C45 27 46 39 48 48' fill='none' stroke='%23000000' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap">
   <link rel="stylesheet" href="styles/sketch.css">
 </head>
 <body data-route="home">
@@ -96,31 +99,43 @@
         <span class="label">Github repos</span>
       </h2>
 
-      <div class="repo-grid" id="repo-grid" aria-label="GitHub repositories">
-        <button type="button" class="sketch-btn repo-card repo-card--1" data-repo-index="0" aria-label="GitHub repository 1">
-          <span class="sketch-art" data-sketch="repo-box-1" aria-hidden="true"></span>
-          <span class="repo-content"></span>
-        </button>
-        <button type="button" class="sketch-btn repo-card repo-card--2" data-repo-index="1" aria-label="GitHub repository 2">
-          <span class="sketch-art" data-sketch="repo-box-2" aria-hidden="true"></span>
-          <span class="repo-content"></span>
-        </button>
-        <button type="button" class="sketch-btn repo-card repo-card--3" data-repo-index="2" aria-label="GitHub repository 3">
-          <span class="sketch-art" data-sketch="repo-box-3" aria-hidden="true"></span>
-          <span class="repo-content"></span>
-        </button>
-        <button type="button" class="sketch-btn repo-card repo-card--4" data-repo-index="3" aria-label="GitHub repository 4">
-          <span class="sketch-art" data-sketch="repo-box-4" aria-hidden="true"></span>
-          <span class="repo-content"></span>
-        </button>
-        <button type="button" class="sketch-btn repo-card repo-card--5" data-repo-index="4" aria-label="GitHub repository 5">
-          <span class="sketch-art" data-sketch="repo-box-5" aria-hidden="true"></span>
-          <span class="repo-content"></span>
-        </button>
-        <button type="button" class="sketch-btn repo-card repo-card--6" data-repo-index="5" aria-label="GitHub repository 6">
-          <span class="sketch-art" data-sketch="repo-box-6" aria-hidden="true"></span>
-          <span class="repo-content"></span>
-        </button>
+      <div class="repo-grid" id="repo-grid" aria-label="Pinned GitHub repositories">
+        <a class="sketch-btn repo-card repo-card--1" data-repo-index="0" aria-label="GitHub repository 1">
+          <span class="repo-inner">
+            <span class="sketch-art" data-sketch="repo-box-1" aria-hidden="true"></span>
+            <span class="repo-content"></span>
+          </span>
+        </a>
+        <a class="sketch-btn repo-card repo-card--2" data-repo-index="1" aria-label="GitHub repository 2">
+          <span class="repo-inner">
+            <span class="sketch-art" data-sketch="repo-box-2" aria-hidden="true"></span>
+            <span class="repo-content"></span>
+          </span>
+        </a>
+        <a class="sketch-btn repo-card repo-card--3" data-repo-index="2" aria-label="GitHub repository 3">
+          <span class="repo-inner">
+            <span class="sketch-art" data-sketch="repo-box-3" aria-hidden="true"></span>
+            <span class="repo-content"></span>
+          </span>
+        </a>
+        <a class="sketch-btn repo-card repo-card--4" data-repo-index="3" aria-label="GitHub repository 4">
+          <span class="repo-inner">
+            <span class="sketch-art" data-sketch="repo-box-4" aria-hidden="true"></span>
+            <span class="repo-content"></span>
+          </span>
+        </a>
+        <a class="sketch-btn repo-card repo-card--5" data-repo-index="4" aria-label="GitHub repository 5">
+          <span class="repo-inner">
+            <span class="sketch-art" data-sketch="repo-box-5" aria-hidden="true"></span>
+            <span class="repo-content"></span>
+          </span>
+        </a>
+        <a class="sketch-btn repo-card repo-card--6" data-repo-index="5" aria-label="GitHub repository 6">
+          <span class="repo-inner">
+            <span class="sketch-art" data-sketch="repo-box-6" aria-hidden="true"></span>
+            <span class="repo-content"></span>
+          </span>
+        </a>
       </div>
     </section>
 
@@ -128,14 +143,30 @@
     <section class="view view--experience" id="view-experience" aria-labelledby="heading-experience" hidden>
       <h1 class="label" id="heading-experience">Experience</h1>
 
-      <ul class="skills-list" aria-label="Technologies">
+      <ul class="skills-list" aria-label="Technologies and tools">
         <li class="skill-item skill-item--dart" tabindex="0">
           <span class="sketch-art" data-sketch="skill-dart" aria-hidden="true"></span>
           <span class="label">Dart</span>
         </li>
+        <li class="skill-item skill-item--gemini" tabindex="0">
+          <span class="sketch-art" data-sketch="skill-gemini" aria-hidden="true"></span>
+          <span class="label">Gemini</span>
+        </li>
+        <li class="skill-item skill-item--codex" tabindex="0">
+          <span class="sketch-art" data-sketch="skill-codex" aria-hidden="true"></span>
+          <span class="label">Codex</span>
+        </li>
         <li class="skill-item skill-item--javascript" tabindex="0">
           <span class="sketch-art" data-sketch="skill-javascript" aria-hidden="true"></span>
           <span class="label">JavaScript</span>
+        </li>
+        <li class="skill-item skill-item--figma" tabindex="0">
+          <span class="sketch-art" data-sketch="skill-figma" aria-hidden="true"></span>
+          <span class="label">Figma</span>
+        </li>
+        <li class="skill-item skill-item--google-stitch" tabindex="0">
+          <span class="sketch-art" data-sketch="skill-google-stitch" aria-hidden="true"></span>
+          <span class="label">Google Stitch</span>
         </li>
         <li class="skill-item skill-item--cloudflare" tabindex="0">
           <span class="sketch-art" data-sketch="skill-cloudflare" aria-hidden="true"></span>
