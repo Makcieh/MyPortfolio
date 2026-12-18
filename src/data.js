@@ -1,7 +1,7 @@
 // Portfolio content & configuration.
-// Pinned repositories synced from https://github.com/Makcieh.
-// GitHub does not expose a public unauthenticated REST/CORS endpoint for pinned
-// repos, so keeping them here guarantees instant loading (including offline / file://).
+// Projects automatically load repositories owned and starred by githubUsername
+// via the public GitHub REST API (newest starred first, cached for 5 minutes).
+// The `repos` list below is the instant fallback when offline or rate-limited.
 window.PORTFOLIO_DATA = {
   name: 'Makci',
   fullName: 'Michael Angelo Geraldo Frio',
@@ -29,46 +29,40 @@ window.PORTFOLIO_DATA = {
   },
   repos: [
     {
-      title: 'Gamify',
-      url: 'https://github.com/Makcieh/Gamify',
-      description: 'Personal Game Library and Project Monitoring',
-      language: 'JavaScript',
-      languageColor: '#f1e05a',
-    },
-    {
       title: 'mmrApp',
       url: 'https://github.com/Makcieh/mmrApp',
       description: 'for 3d and t-shirt printing app',
       language: 'Dart',
-      languageColor: '#00B4AB',
     },
     {
-      title: 'LoanOwner',
-      url: 'https://github.com/Makcieh/LoanOwner',
-      description: 'Gamified Loan Tracker',
-      language: 'Dart',
-      languageColor: '#00B4AB',
-    },
-    {
-      title: 'Salista',
-      url: 'https://github.com/Makcieh/Salista',
-      description: '',
-      language: 'TypeScript',
-      languageColor: '#3178c6',
-    },
-    {
-      title: 'mmrPrinting',
-      url: 'https://github.com/Makcieh/mmrPrinting',
-      description: '',
-      language: 'Dart',
-      languageColor: '#00B4AB',
+      title: 'Gamify',
+      url: 'https://github.com/Makcieh/Gamify',
+      description: 'Personal Game Library and Project Monitoring',
+      language: 'JavaScript',
     },
     {
       title: 'AquaPure-app',
       url: 'https://github.com/Makcieh/AquaPure-app',
       description: '',
       language: 'TypeScript',
-      languageColor: '#3178c6',
+    },
+    {
+      title: 'assfiex_app_it14',
+      url: 'https://github.com/Makcieh/assfiex_app_it14',
+      description: '',
+      language: 'Dart',
+    },
+    {
+      title: 'IT26-LabExam-ResortWebsite-',
+      url: 'https://github.com/Makcieh/IT26-LabExam-ResortWebsite-',
+      description: 'IT26 - Laboratory Exam (Resort Website)',
+      language: 'CSS',
+    },
+    {
+      title: '',
+      url: '',
+      description: '',
+      language: '',
     },
   ],
 };

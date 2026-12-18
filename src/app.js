@@ -4,6 +4,9 @@
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const VALID_ROUTES = ['home', 'projects', 'experience', 'about'];
   const SCHEME_STORAGE_KEY = 'makci-color-scheme';
+  const REPOS_CACHE_KEY = 'makci-starred-repos-v1';
+  const REPOS_CACHE_TTL_MS = 5 * 60 * 1000;
+  const REPOS_MAX_PAGES = 3;
   const data = window.PORTFOLIO_DATA || {};
   const assets = window.SKETCH_ASSETS || {};
 
@@ -49,24 +52,77 @@
     });
   }
 
-  /**
-   * Populate pinned repo links and labels from PORTFOLIO_DATA.
-   * Empty entries stay blank to match the original hand-drawn boxes.
-   */
-  function bindRepos() {
-    const repos = Array.isArray(data.repos) ? data.repos : [];
-    const cards = document.querySelectorAll('[data-repo-index]');
+  let lastRenderedReposKey = '';
 
+  function normalizeDescription(text) {
+    if (typeof text !== 'string') return '';
+    return text.replace(/^"+|"+$/g, '').trim();
+  }
+
+  function isSafeHttpsUrl(url) {
+    return typeof url === 'string' && /^https:\/\//i.test(url);
+  }
+
+  function readCachedRepos(username) {
+    try {
+      const raw = window.localStorage.getItem(REPOS_CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || parsed.username !== username || !Array.isArray(parsed.repos)) {
+        return null;
+      }
+      return {
+        repos: parsed.repos,
+        fresh: typeof parsed.ts === 'number' && (Date.now() - parsed.ts) < REPOS_CACHE_TTL_MS,
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  function writeCachedRepos(username, repos) {
+    try {
+      window.localStorage.setItem(REPOS_CACHE_KEY, JSON.stringify({
+        username,
+        ts: Date.now(),
+        repos,
+      }));
+    } catch {
+      // Ignore storage errors (e.g. restricted file:// or private browsing)
+    }
+  }
+
+  /**
+   * Render repo links and labels into the 6 hand-drawn sketch boxes.
+   * Unused slots remain blank to preserve the original 6-box sketch.
+   */
+  function renderRepos(repos) {
+    const list = Array.isArray(repos) ? repos : [];
+    const cards = document.querySelectorAll('[data-repo-index]');
+    const normalized = Array.from({ length: cards.length }, (_, i) => {
+      const r = list[i];
+      if (!r || !r.title || !isSafeHttpsUrl(r.url)) return ['', '', '', ''];
+      return [r.title, r.url, r.language || '', normalizeDescription(r.description)];
+    });
+    const key = JSON.stringify(normalized);
+    if (key === lastRenderedReposKey) return;
+    lastRenderedReposKey = key;
     cards.forEach((card) => {
       const index = Number(card.getAttribute('data-repo-index'));
-      const repo = repos[index];
+      const repo = list[index];
       const content = card.querySelector('.repo-content');
+      const hasRepo = Boolean(repo && repo.title && isSafeHttpsUrl(repo.url));
 
-      if (repo && repo.title && content) {
-        content.textContent = '';
+      if (content) content.textContent = '';
 
+      if (hasRepo && content) {
         const nameEl = document.createElement('span');
         nameEl.className = 'repo-name';
+        if (repo.title.length > 20) {
+          nameEl.setAttribute('data-length', 'xlong');
+        } else if (repo.title.length > 13) {
+          nameEl.setAttribute('data-length', 'long');
+        }
         nameEl.textContent = repo.title;
         content.appendChild(nameEl);
 
@@ -77,30 +133,111 @@
           content.appendChild(langEl);
         }
 
+        const desc = normalizeDescription(repo.description);
         const summaryParts = [repo.title];
-        if (repo.description) summaryParts.push(repo.description);
+        if (desc) summaryParts.push(desc);
         const tooltip = summaryParts.join(' — ') + (repo.language ? ` (${repo.language})` : '');
         card.setAttribute('aria-label', `${tooltip} — opens on GitHub`);
         card.setAttribute('title', tooltip);
-      }
-
-      if (repo && repo.url) {
         card.setAttribute('href', repo.url);
         card.setAttribute('target', '_blank');
         card.setAttribute('rel', 'noopener noreferrer');
+        card.removeAttribute('tabindex');
+        card.removeAttribute('data-empty');
       } else {
         card.removeAttribute('href');
-        card.setAttribute('tabindex', '0');
-        card.addEventListener('click', (event) => {
-          event.preventDefault();
-          // Subtle tactile bounce when a blank sketch slot is clicked
-          card.classList.remove('is-popping');
-          void card.offsetWidth;
-          card.classList.add('is-popping');
-          window.setTimeout(() => card.classList.remove('is-popping'), 130);
-        });
+        card.removeAttribute('target');
+        card.removeAttribute('rel');
+        card.removeAttribute('title');
+        card.setAttribute('aria-label', `GitHub repository slot ${index + 1}`);
+        card.setAttribute('tabindex', '-1');
+        card.setAttribute('data-empty', 'true');
       }
     });
+  }
+
+  /**
+   * Fetch repositories owned and starred by githubUsername (newest starred first).
+   */
+  async function fetchOwnedStarredRepos(username, limit) {
+    if (!username || typeof window.fetch !== 'function') return null;
+    const ownerLower = username.toLowerCase();
+    const collected = [];
+
+    for (let page = 1; page <= REPOS_MAX_PAGES && collected.length < limit; page++) {
+      const endpoint = `https://api.github.com/users/${encodeURIComponent(username)}/starred?per_page=100&sort=created&direction=desc&page=${page}`;
+      const res = await window.fetch(endpoint, {
+        headers: { Accept: 'application/vnd.github+json' },
+      });
+      if (!res.ok) return null;
+
+      const items = await res.json();
+      if (!Array.isArray(items) || items.length === 0) break;
+
+      for (const item of items) {
+        if (!item || item.private || !item.owner || typeof item.owner.login !== 'string') continue;
+        if (item.owner.login.toLowerCase() !== ownerLower) continue;
+        if (!item.name || !isSafeHttpsUrl(item.html_url)) continue;
+
+        collected.push({
+          title: item.name,
+          url: item.html_url,
+          description: normalizeDescription(item.description),
+          language: typeof item.language === 'string' ? item.language : '',
+        });
+        if (collected.length >= limit) break;
+      }
+
+      if (items.length < 100) break;
+    }
+
+    return collected;
+  }
+
+  async function refreshRepos({ force = false } = {}) {
+    const username = typeof data.githubUsername === 'string' ? data.githubUsername.trim() : '';
+    const limit = document.querySelectorAll('[data-repo-index]').length || 6;
+    if (!username) return;
+
+    if (!force) {
+      const cached = readCachedRepos(username);
+      if (cached && cached.fresh) return;
+    }
+
+    try {
+      const live = await fetchOwnedStarredRepos(username, limit);
+      if (live) {
+        writeCachedRepos(username, live);
+        renderRepos(live);
+      }
+    } catch {
+      // Keep cached or fallback repos silently when offline or rate-limited
+    }
+  }
+
+  function bindRepos() {
+    const username = typeof data.githubUsername === 'string' ? data.githubUsername.trim() : '';
+    const cards = document.querySelectorAll('[data-repo-index]');
+
+    cards.forEach((card) => {
+      card.addEventListener('click', (event) => {
+        if (card.hasAttribute('href')) return;
+        event.preventDefault();
+        // Subtle tactile bounce when a blank sketch slot is clicked
+        card.classList.remove('is-popping');
+        void card.offsetWidth;
+        card.classList.add('is-popping');
+        window.setTimeout(() => card.classList.remove('is-popping'), 130);
+      });
+    });
+
+    const cached = username ? readCachedRepos(username) : null;
+    const initial = cached ? cached.repos : (Array.isArray(data.repos) ? data.repos : []);
+    renderRepos(initial);
+
+    if (!cached || !cached.fresh) {
+      refreshRepos();
+    }
   }
 
   function parseRouteFromHash() {
@@ -268,6 +405,7 @@
     setColorScheme,
     toggleColorScheme,
     getColorScheme,
+    refreshRepos: () => refreshRepos({ force: true }),
   };
 
   mountSketches();
